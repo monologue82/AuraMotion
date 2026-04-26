@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraMotion - 高精度MMD动作捕捉</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧配置面板 -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa-solid fa-bars-staggered toggle-icon"></i>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="logo">
+                    <h1>AuraMotion</h1>
+                    <p>高精度MMD动作捕捉</p>
+                    <a href="/viewer" class="viewer-link">
+                        <i class="fa-solid fa-sparkles"></i> 3D预览演示
+                    </a>
+                </div>
+
+                <div class="config-section">
+                    <h3>捕捉模式</h3>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="mode" value="full" checked>
+                            <span><i class="fa-solid fa-person"></i> 全身捕捉</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="mode" value="half">
+                            <span><i class="fa-solid fa-user"></i> 半身捕捉</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>处理质量</h3>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="quality" value="high" checked>
+                            <span><i class="fa-solid fa-star"></i> 高质量（慢）</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="quality" value="medium">
+                            <span><i class="fa-solid fa-balance-scale"></i> 均衡</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="quality" value="fast">
+                            <span><i class="fa-solid fa-bolt"></i> 快速（推荐）</span>
+                        </label>
+                    </div>
+                    <p class="quality-hint">1080P 60fps建议选择"快速"模式</p>
+                </div>
+
+                <div class="config-section">
+                    <h3>输入源</h3>
+                    <div class="input-tabs">
+                        <button class="tab-btn active" data-tab="upload">
+                            <i class="fa-solid fa-upload"></i> 上传文件
+                        </button>
+                        <button class="tab-btn" data-tab="camera">
+                            <i class="fa-solid fa-video"></i> 摄像头录制
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="uploadTab">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">
+                                <i class="fa-solid fa-folder-open"></i>
+                            </div>
+                            <p>点击或拖拽上传视频/图片</p>
+                            <input type="file" id="fileInput" accept="video/*,image/*">
+                        </div>
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <p><i class="fa-solid fa-check-circle"></i> 已选择: <span id="fileName"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="cameraTab">
+                        <div class="camera-controls">
+                            <button class="btn btn-primary" id="startCamera">
+                                <i class="fa-solid fa-camera"></i> 开启摄像头
+                            </button>
+                            <button class="btn btn-secondary" id="recordBtn" disabled>
+                                <i class="fa-solid fa-circle"></i> 开始录制
+                            </button>
+                            <button class="btn btn-secondary" id="stopRecordBtn" disabled>
+                                <i class="fa-solid fa-square"></i> 停止录制
+                            </button>
+                        </div>
+                        <video id="cameraPreview" style="display: none;"></video>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>动作处理</h3>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="fixSliding" checked>
+                            <span><i class="fa-solid fa-wand-magic-sparkles"></i> 修复滑步问题</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="handCapture" checked>
+                            <span><i class="fa-solid fa-hands"></i> 手部捕捉</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="faceCapture" checked>
+                            <span><i class="fa-solid fa-face-smile"></i> 面部表情捕捉</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h3>模型选择</h3>
+                    <div class="model-selector">
+                        <div class="model-tabs">
+                            <button class="tab-btn active" data-tab="preset">
+                                <i class="fa-solid fa-cube"></i> 预设模型
+                            </button>
+                            <button class="tab-btn" data-tab="custom">
+                                <i class="fa-solid fa-plus-circle"></i> 自定义模型
+                            </button>
+                        </div>
+
+                        <div class="tab-content active" id="presetTab">
+                            <select id="presetModel" class="model-select">
+                                <option value="塞尔凯特">塞尔凯特</option>
+                                <option value="塞勒涅">塞勒涅</option>
+                                <option value="reze">Reze</option>
+                                <option value="塞尔凯特2">塞尔凯特2</option>
+                            </select>
+                        </div>
+
+                        <div class="tab-content" id="customTab">
+                            <input type="file" id="customModelInput" accept=".pmx,.pmd">
+                            <div class="custom-model-info" id="customModelInfo" style="display: none;">
+                                <p><i class="fa-solid fa-check-circle"></i> 已选择: <span id="customModelName"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="processBtn" disabled>
+                    <i class="fa-solid fa-rocket"></i> 开始捕捉
+                </button>
+
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-info">
+                        <p id="progressText"><i class="fa-solid fa-spinner fa-spin"></i> 准备中...</p>
+                        <p id="frameInfo" class="frame-info"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主预览区域 -->
+        <div class="main-content">
+            <div class="preview-container">
+                <!-- 骨骼标注预览区域 -->
+                <div class="skeleton-preview" id="skeletonPreview">
+                    <div class="skeleton-placeholder">
+                        <div class="placeholder-icon">
+                            <i class="fa-solid fa-person-rays"></i>
+                        </div>
+                        <p>骨骼标注预览</p>
+                        <p class="sub-text">上传文件并开始捕捉后显示</p>
+                    </div>
+                    <canvas id="skeletonCanvas"></canvas>
+                    <div class="capture-badge" id="captureBadge" style="display: none;">
+                        <i class="fa-solid fa-circle"></i> 捕捉中
+                    </div>
+                </div>
+
+                <!-- Reze Engine 渲染区域 -->
+                <div class="reze-canvas" id="rezeCanvas" style="display: none;">
+                    <div class="reze-placeholder">
+                        <div class="placeholder-icon">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <p>Reze Engine 预览区</p>
+                        <p class="sub-text">处理完成后显示3D预览</p>
+                    </div>
+                    <canvas id="previewCanvas"></canvas>
+                </div>
+
+                <!-- 播放控制栏 -->
+                <div class="playback-controls" id="playbackControls" style="display: none;">
+                    <div class="playback-buttons">
+                        <button class="control-btn" id="playBtn" title="播放/暂停">
+                            <i class="fa-solid fa-play icon"></i>
+                        </button>
+                        <button class="control-btn" id="stopBtn" title="停止">
+                            <i class="fa-solid fa-stop icon"></i>
+                        </button>
+                        <button class="control-btn" id="switchViewBtn" title="切换视图">
+                            <i class="fa-solid fa-exchange-alt icon"></i>
+                        </button>
+                    </div>
+
+                    <div class="timeline">
+                        <input type="range" id="timelineSlider" min="0" max="100" value="0">
+                        <span class="time-display" id="timeDisplay">00:00 / 00:00</span>
+                    </div>
+
+                    <div class="download-section">
+                        <a class="btn btn-download" id="downloadBtn" href="#" style="display: none;">
+                            <i class="fa-solid fa-download"></i> 下载VMD文件
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

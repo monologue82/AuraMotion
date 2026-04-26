@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraMotion - 3D Viewer</title>
+    <link rel="stylesheet" href="/static/css/viewer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "@fred3d/ammo": "/static/reze-engine/node_modules/@fred3d/ammo/dist/index.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>AuraMotion</h1>
+        </div>
+
+        <div class="viewer-container">
+            <canvas id="renderCanvas" class="render-canvas"></canvas>
+
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="loading-spinner">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                </div>
+                <p class="loading-text"><i class="fa-solid fa-spinner fa-spin"></i> 正在加载模型...</p>
+            </div>
+
+            <div class="error-overlay" id="errorOverlay" style="display: none;">
+                <div class="error-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <p class="error-text" id="errorText">加载出错</p>
+            </div>
+        </div>
+
+        <div class="controls-container" id="controlsContainer" style="display: none;">
+            <div class="controls-wrapper">
+                <div class="playback-controls">
+                    <button class="control-btn" id="playBtn" title="播放/暂停">
+                        <i class="fa-solid fa-play btn-icon"></i>
+                    </button>
+                </div>
+
+                <div class="progress-container">
+                    <div class="time-display">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="currentTime">0:00</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <input type="range" id="progressSlider" min="0" max="100" value="0" step="0.01">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="totalTime">0:00</span>
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <i class="fa-solid fa-tachometer-alt"></i>
+                    <span class="info-text" id="fpsDisplay">FPS: --</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/static/js/viewer.js"></script>
+</body>
+</html>

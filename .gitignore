@@ -1,0 +1,55 @@
+# 虚拟环境
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 项目文件
+uploads/
+outputs/
+*.mp4
+*.webm
+*.jpg
+*.jpeg
+*.png
+*.vmd
+
+# 日志
+*.log
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 模型（大文件）
+models/*.pth
+models/*.pt
+models/*.onnx

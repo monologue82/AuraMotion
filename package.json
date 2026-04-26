@@ -1,0 +1,20 @@
+{
+  "name": "auramotion",
+  "version": "1.0.0",
+  "description": "AuraMotion 是一个功能强大的MMD（MikuMikuDance）动作捕捉系统，支持高精度的全身、半身、手部和面部表情捕捉。",
+  "main": "index.js",
+  "directories": {
+    "example": "example"
+  },
+  "scripts": {
+    "build:viewer": "vite build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vite": "^8.0.10"
+  }
+}
